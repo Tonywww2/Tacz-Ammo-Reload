@@ -224,20 +224,14 @@ List<Round> buildSequence(Gun gun, Pouch pouch) {
 - 存储区"取出"的精确手感(单发 / 整组 / Shift 全取)。
 - perCycle 的 UI 输入控件(数字框 / 滚轮 / 加减按钮)。
 
-## 11. 退弹 (Unload) 补充设计
+## 11. 退弹（TaCZ 1.2）
 
-### 11.1 目标
-玩家在枪械 检视/改装页(`GunRefitScreen`)按一个按钮退出弹匣内全部弹药。注: TacZ 该页已有的 `RefitUnloadButton` 是"卸下配件"(发 `ClientMessageUnloadAttachment`), **非退弹**; 本功能是新的"退子弹"。
+玩家使用 TaCZ 的退弹操作。客户端不再注册额外按钮或发送 TCA 退弹包。脚本、按键与扩容弹匣更换均由官方接口处理请求。
 
-### 11.2 流程
-- 客户端: 在 `GunRefitScreen` 加"退弹"按钮(优先 Forge `ScreenEvent.Init.Post` 加 widget; 或 Mixin 该屏)。onPress 发自定义包 `CMsgUnloadAmmo(gunSlot)`。
-- 服务端: 处理包 -> 读枪 `LoadedSeq` -> 逐 (ammoId,count) 归还弹药物品(复用 `dropAllAmmo` 的分堆 / `giveItemToPlayer`, 但按序列各自类型, 而非单一 `gunData.getAmmoId()`); 归还优先进快捷栏弹药包(若有)否则背包/掉落。清空 `LoadedSeq`、`setCurrentAmmoCount(0)`、`setBulletInBarrel(false)`。
-- 边界: 弹匣空/无 LoadedSeq -> 按钮禁用或空操作; LoadedSeq 与 count 不一致 -> 先按 §5 边界重建再退。
-
-### 11.3 接口
-- 包 `CMsgUnloadAmmo`(client->server, 携枪所在槽位)。
-- 服务端 `UnloadHandler.unload(player, gunStack)`(读 LoadedSeq 归还 + 清空)。
-- 客户端经 `ScreenEvent` 加退弹按钮。
+- `GunAmmoUnloadHelperMixin` 在 TaCZ 确认本次数量、膛内状态和返还策略后读取当前模式的记录。未跟踪的物品继续走官方流程。
+- `UnloadPlan` 从队首拆分弹种与数量，按实际数量修剪或补足旧记录。膛内弹独立处理。更换扩容弹匣只请求退回弹匣中的部分。
+- `UnloadHandler` 在需要返还物品时先校验全部相关弹种。缺少定义则保留原记录。仅包含原生弹种时，继续由 TaCZ 返还。其他情况下按弹种调用官方弹药箱回填逻辑，余量进入背包或掉落。
+- 虚拟弹药、无限弹药与燃料遵循官方规则。验证清单见 [模块结构](../ARCHITECTURE.md)。
 
 ## 12. 信息显示 (Tooltip / Info) 补充设计
 

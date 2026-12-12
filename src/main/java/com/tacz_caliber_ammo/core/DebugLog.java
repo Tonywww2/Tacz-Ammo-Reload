@@ -1,0 +1,22 @@
+package com.tacz_caliber_ammo.core;
+
+import com.tacz_caliber_ammo.platform.PlatformEnvironment;
+
+/**
+ * 开发环境专用调试日志（生产自动静默）。用于让用户在 runClient 里帮忙验证口径匹配/换弹序列/伤害应用等逻辑。
+ * 门控：仅当 {@code !FMLEnvironment.production}（dev runClient/runServer）输出，前缀 {@code [tacz_caliber_ammo/DBG]}。
+ */
+public final class DebugLog {
+
+    /** 仅开发环境为 true。 */
+    public static final boolean ENABLED = !PlatformEnvironment.isProduction();
+
+    private DebugLog() {
+    }
+
+    public static void log(String fmt, Object... args) {
+        if (ENABLED) {
+            ModInfo.LOGGER.info("[tacz_caliber_ammo/DBG] " + fmt, args);
+        }
+    }
+}

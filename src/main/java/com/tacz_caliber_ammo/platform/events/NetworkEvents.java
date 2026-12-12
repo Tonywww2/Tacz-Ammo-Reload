@@ -1,7 +1,7 @@
 package com.tacz_caliber_ammo.platform.events;
 
-import com.tacz_caliber_ammo.TaczCaliberAmmo;
-import com.tacz_caliber_ammo.platform.PlatformNetwork;
+import com.tacz_caliber_ammo.core.ModInfo;
+import com.tacz_caliber_ammo.platform.network.PlatformNetwork;
 
 //? if forge {
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -14,9 +14,9 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 *///?}
 
 //? if forge {
-@Mod.EventBusSubscriber(modid = TaczCaliberAmmo.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = ModInfo.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 //?} else {
-/*@EventBusSubscriber(modid = TaczCaliberAmmo.MODID, bus = EventBusSubscriber.Bus.MOD)
+/*@EventBusSubscriber(modid = ModInfo.MODID, bus = EventBusSubscriber.Bus.MOD)
 *///?}
 public final class NetworkEvents {
 

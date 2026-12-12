@@ -1,10 +1,10 @@
 package com.tacz_caliber_ammo.platform.client;
 
-import com.tacz_caliber_ammo.TaczCaliberAmmo;
-import com.tacz_caliber_ammo.client.AmmoPouchScreen;
-import com.tacz_caliber_ammo.client.ClientPouchTooltip;
-import com.tacz_caliber_ammo.item.PouchTooltipData;
-import com.tacz_caliber_ammo.registry.ModMenus;
+import com.tacz_caliber_ammo.content.pouch.Pouch;
+import com.tacz_caliber_ammo.content.pouch.PouchTooltipData;
+import com.tacz_caliber_ammo.content.pouch.client.AmmoPouchScreen;
+import com.tacz_caliber_ammo.content.pouch.client.ClientPouchTooltip;
+import com.tacz_caliber_ammo.core.ModInfo;
 
 import net.minecraft.client.gui.screens.MenuScreens;
 //? if forge {
@@ -24,21 +24,21 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 *///?}
 
 //? if forge {
-@Mod.EventBusSubscriber(modid = TaczCaliberAmmo.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = ModInfo.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 //?} else {
-/*@EventBusSubscriber(modid = TaczCaliberAmmo.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+/*@EventBusSubscriber(modid = ModInfo.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 *///?}
 public final class ClientModEvents {
 
     //? if forge {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> MenuScreens.register(ModMenus.AMMO_POUCH.get(), AmmoPouchScreen::new));
+        event.enqueueWork(() -> MenuScreens.register(Pouch.MENU.get(), AmmoPouchScreen::new));
     }
     //?} else {
     /*@SubscribeEvent
     public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(ModMenus.AMMO_POUCH.get(), AmmoPouchScreen::new);
+        event.register(Pouch.MENU.get(), AmmoPouchScreen::new);
     }
     *///?}
 

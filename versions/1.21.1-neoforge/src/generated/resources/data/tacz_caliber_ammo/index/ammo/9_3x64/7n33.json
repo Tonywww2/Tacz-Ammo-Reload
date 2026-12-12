@@ -1,0 +1,16 @@
+{
+  "accuracy": -5,
+  "armorIgnore": 0.75,
+  "ballisticCoefficient": 0.38,
+  "baseDamage": 17.5,
+  "caliber": "9_3x64",
+  "display": "tacz_caliber_ammo:9_3x64_7n33_display",
+  "headShotMultiplier": 2.3,
+  "name": "ammo.tacz_caliber_ammo.9_3x64.7n33",
+  "pelletCount": 1,
+  "pierce": 2,
+  "recoil": 20,
+  "sort": 156,
+  "speed": 790,
+  "stack_size": 40
+}

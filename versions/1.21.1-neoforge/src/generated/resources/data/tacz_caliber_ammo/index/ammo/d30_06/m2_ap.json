@@ -1,0 +1,16 @@
+{
+  "accuracy": 0,
+  "armorIgnore": 0.85,
+  "ballisticCoefficient": 0.4,
+  "baseDamage": 11.5,
+  "caliber": "d30_06",
+  "display": "tacz_caliber_ammo:d30_06_m2_ap_display",
+  "headShotMultiplier": 2.05,
+  "name": "ammo.tacz_caliber_ammo.d30_06.m2_ap",
+  "pelletCount": 1,
+  "pierce": 2,
+  "recoil": 8,
+  "sort": 222,
+  "speed": 850,
+  "stack_size": 40
+}

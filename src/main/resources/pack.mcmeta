@@ -1,6 +1,6 @@
 {
   "pack": {
-    "pack_format": 15,
+    "pack_format": ${packFormat},
     "description": "TacZ Ammo Reload resources and data"
   }
 }

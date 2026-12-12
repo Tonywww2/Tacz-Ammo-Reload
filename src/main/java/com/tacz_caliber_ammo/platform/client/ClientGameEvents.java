@@ -1,7 +1,7 @@
 package com.tacz_caliber_ammo.platform.client;
 
-import com.tacz_caliber_ammo.TaczCaliberAmmo;
-import com.tacz_caliber_ammo.client.TooltipHandler;
+import com.tacz_caliber_ammo.core.ModInfo;
+import com.tacz_caliber_ammo.core.client.TooltipHandler;
 
 //? if forge {
 import net.minecraftforge.api.distmarker.Dist;
@@ -16,9 +16,9 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 *///?}
 
 //? if forge {
-@Mod.EventBusSubscriber(modid = TaczCaliberAmmo.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = ModInfo.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 //?} else {
-/*@EventBusSubscriber(modid = TaczCaliberAmmo.MODID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
+/*@EventBusSubscriber(modid = ModInfo.MODID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 *///?}
 public final class ClientGameEvents {
 

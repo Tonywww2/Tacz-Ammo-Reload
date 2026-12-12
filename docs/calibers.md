@@ -4,7 +4,7 @@
 > 口径 id 规则：小写、去 `mm`、`.`/空格/`-`/`/` -> `_`、开头 `.` -> `d`、剥离中文/国别限定词。
 > `原TacZ弹药` / `使用枪械` 为空(—)者：`Ammo.csv` 里有该口径但 TacZ 无对应原版枪械(纯新增内容)。
 > 型号来源：`Ammo.csv`(用户提供) + 6 个 CSV 未覆盖口径的 Wikipedia 查证(.22 WMR / .30-06 / .45-70 / .500 S&W / 5.8x42 / 7.92x57)。
-> 使用枪械均为 `tacz:` 命名空间；共 54 把原版枪、19 个 TacZ 原版弹药、37 个口径。
+> 该表记录早期版本的示例。当前内置口径见 [README](../README.md)，官方物品映射以 [CaliberManager](../src/main/java/com/tacz_caliber_ammo/core/caliber/CaliberManager.java) 为准。
 
 | 类别 | 口径 | 口径id | 原TacZ弹药 | 子弹型号 | 使用枪械(tacz:) |
 |---|---|---|---|---|---|
@@ -23,7 +23,7 @@
 | 步枪 | 5.56x45mm NATO | 5_56x45 | tacz:556x45 | Warmage、HP、Mk 255 Mod 0、Mk 318 Mod 0 (SOST)、M856、FMJ、M855、M856A1、M855A1、M995、SSA AP | aug、g36k、hk416d、m16a1、m16a4、m249、m4a1、scar_l、spr15hb |
 | 步枪 | 5.8x42mm | 5_8x42 | tacz:58x42 | DBP10(通用)、DBP87(标准)、DBP88(重弹)、DBU141(狙击)、DBP191(新一代) | qbz_191、qbz_95 |
 | 步枪 | 6.8x51mm (.277 FURY) | 6_8x51 | — | SIG FMJ、SIG Hybrid | — |
-| 步枪 | .300 Blackout | d300_blk | — | Whisper、V-Max、BPZ FMJ、M62 曳光弹、CBJ、AP | — |
+| 步枪 | .300 Blackout | d300_blk | 300blk | Whisper、V-Max、BPZ FMJ、M62 曳光弹、CBJ、AP | — |
 | 步枪 | .30-06 斯普林菲尔德 | d30_06 | tacz:30_06 | M2 Ball(FMJ)、M2 AP(穿甲)、M1 Tracer(曳光)、M72 Match、SP(软尖) | lonetrail、m700 |
 | 步枪 | .308 Marlin Express | d308_marlin | — | ME LOKT、ME | — |
 | 步枪 | 7.62x39mm | 7_62x39 | tacz:762x39 | HP、SP、FMJ、US、T45M1、PS、PP gzh、BP、MAI AP | ak47、rpk、sks_tactical、type_81 |

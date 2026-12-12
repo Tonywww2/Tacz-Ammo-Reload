@@ -1,14 +1,14 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.tacz_caliber_ammo.mixin",
+  "package": "com.tacz_caliber_ammo.platform.mixin",
   "compatibilityLevel": "JAVA_17",
-  "refmap": "tacz_caliber_ammo.refmap.json",
   "mixins": [
     "AbstractGunItemMixin",
     "AmmoBoxItemDataAccessorMixin",
     "AmmoItemDataAccessorMixin",
     "CommonDataManagerMixin",
+    "GunAmmoUnloadHelperMixin",
     "EntityKineticBulletMixin",
     "ModernKineticGunItemMixin",
     "ModernKineticGunScriptAPIMixin"
@@ -17,10 +17,7 @@
     "client.CameraSetupEventMixin",
     "client.ClientGunTooltipMixin",
     "client.GunHudOverlayMixin",
-    "client.GunRefitScreenMixin",
     "client.HideAmmoModifierDiagramsMixin"
   ],
-  "injectors": {
-    "defaultRequire": 1
-  }
+  "injectors": { "defaultRequire": 1 }
 }

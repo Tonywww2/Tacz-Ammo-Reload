@@ -9,7 +9,7 @@
     CurseForge. Use it to gain confidence before running publish.ps1.
 
 .PARAMETER JavaHome
-    Optional path to a JDK 21 for the Gradle daemon (Stonecutter/Loom prefer 21+). Omit to use
+    Optional path to JDK 25 for Gradle (the game toolchains use Java 17 and 21). Omit to use
     $env:JAVA_HOME. Nothing machine-specific is baked in, so this is safe to commit.
 
 .EXAMPLE
@@ -28,7 +28,7 @@ Set-Location $repoRoot
 
 if ($JavaHome) {
     if (-not (Test-Path -LiteralPath $JavaHome)) {
-        throw "JavaHome '$JavaHome' does not exist. Pass a valid JDK 21 path or omit -JavaHome."
+        throw "JavaHome '$JavaHome' does not exist. Pass a valid JDK 25 path or omit -JavaHome."
     }
     $env:JAVA_HOME = $JavaHome
 }

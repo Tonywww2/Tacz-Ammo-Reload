@@ -1,23 +1,18 @@
 package com.tacz_caliber_ammo;
 
-import com.mojang.logging.LogUtils;
-import net.minecraft.resources.ResourceLocation;
-import org.slf4j.Logger;
+import com.tacz_caliber_ammo.compat.Compat;
+import com.tacz_caliber_ammo.content.Content;
+import com.tacz_caliber_ammo.core.Core;
+import com.tacz_caliber_ammo.core.ModInfo;
 
-/**
- * TacZ Caliber Ammo 的平台中立入口常量。
- * 实际 loader {@code @Mod} 入口位于所选 platform 源集。
- */
+/** Loader-neutral registration order. */
 public final class TaczCaliberAmmo {
+    private TaczCaliberAmmo() {}
 
-    public static final String MODID = "tacz_caliber_ammo";
-    public static final Logger LOGGER = LogUtils.getLogger();
-
-    /** 构造本 mod 命名空间下的 ResourceLocation。 */
-    public static ResourceLocation prefix(String path) {
-        return ResourceLocation.tryParse(MODID + ":" + path);
-    }
-
-    private TaczCaliberAmmo() {
+    public static void init() {
+        Core.bootstrap();
+        Content.bootstrap();
+        Compat.bootstrap();
+        ModInfo.LOGGER.info("[{}] TacZ Caliber Ammo loaded.", ModInfo.MODID);
     }
 }

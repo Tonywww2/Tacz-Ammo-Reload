@@ -1,8 +1,8 @@
 package com.tacz_caliber_ammo.platform.events;
 
 import com.tacz.guns.init.ModCreativeTabs;
-import com.tacz_caliber_ammo.TaczCaliberAmmo;
-import com.tacz_caliber_ammo.registry.ModItems;
+import com.tacz_caliber_ammo.content.pouch.Pouch;
+import com.tacz_caliber_ammo.core.ModInfo;
 
 //? if forge {
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -15,16 +15,16 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 *///?}
 
 //? if forge {
-@Mod.EventBusSubscriber(modid = TaczCaliberAmmo.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = ModInfo.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 //?} else {
-/*@EventBusSubscriber(modid = TaczCaliberAmmo.MODID, bus = EventBusSubscriber.Bus.MOD)
+/*@EventBusSubscriber(modid = ModInfo.MODID, bus = EventBusSubscriber.Bus.MOD)
 *///?}
 public final class CreativeTabEvents {
 
     @SubscribeEvent
     public static void onBuildTabContents(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == ModCreativeTabs.OTHER_TAB.getKey()) {
-            event.accept(ModItems.AMMO_POUCH.get());
+            event.accept(Pouch.ITEM.get());
         }
     }
 

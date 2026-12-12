@@ -15,7 +15,7 @@
 | M3 | 枪 NBT 存逐发弹匣序列; 换弹写入序列, 发射按序出队消耗 | Stage 3 |
 | M4 | 弹药持有基础伤害/护甲穿透/爆头/穿透; 枪只做固定+百分比修正; 最终伤害符合公式 | Stage 4 |
 | M5 | 整套 TacZ 格式弹药(各口径型号) + 全部原版枪械映射到口径; 数值平衡 | Stage 5 |
-| M5b | 退弹(GunRefitScreen 按钮按 LoadedSeq 归还) + 信息显示(弹药 tooltip 口径/伤害, 枪显示口径) | Stage 5b |
+| M5b | 退弹（复用 TaCZ 官方入口） + 信息显示(弹药 tooltip 口径/伤害, 枪显示口径) | Stage 5b |
 | M6 | 弹药包: 多弹种序列化存储 + 5 格压弹图案; 快捷栏换弹按图案组成彩虹弹序列 | Stage 6 |
 
 ## 冻结契约 (Stage 0 冻结, 后续只读)
@@ -91,9 +91,9 @@
 
 | ID | 任务 | Cx | Deps | 验收标准 | 文件 |
 |---|---|---|---|---|---|
-| `[x]` TU.1 | 退弹服务端逻辑: 读枪 `LoadedSeq` 逐 (ammoId,count) 归还弹药(参 `AbstractGunItem.dropAllAmmo` 分堆/`giveItemToPlayer`, 但按序列各类型); 清空 LoadedSeq + `setCurrentAmmoCount(0)` + `setBulletInBarrel(false)` | M | T3.1, T3.2 | 装混装弹后退弹 -> 背包收回各正确类型与数量; 枪清空 | `reload/UnloadHandler.java` |
-| `[x]` TU.2 | 网络包 `CMsgUnloadAmmo(gunSlot)` client->server + 注册 | S | TU.1 | 客户端触发 -> 服务端执行退弹 | `network/CMsgUnloadAmmo.java` |
-| `[x]` TU.3 | 客户端在 `GunRefitScreen` 加"退弹"按钮(Forge `ScreenEvent.Init.Post` 或 Mixin), onPress 发包; 弹匣空则禁用 | M | TU.2 | 改装页出现退弹按钮; 点击退弹; 空弹匣禁用。注: 与 TacZ 原卸配件按钮区分 | `client/*`, `mixin/*`(可选) |
+| `[x]` TU.1 | 按官方请求拆分当前模式的序列 | M | S | 部分退弹保持剩余顺序，膛内弹独立计算 | `core/reload/UnloadPlan.java` |
+| `[x]` TU.2 | 对接官方退弹结算，移除专用包和按钮 | M | TU.1 | 官方入口只结算一次 | `platform/mixin/GunAmmoUnloadHelperMixin.java` |
+| `[x]` TU.3 | 保留混装弹种并回填弹药箱 | M | TU.2 | 缺少定义时不消耗，合法弹种总数守恒 | `core/reload/UnloadHandler.java` |
 | `[x]` TT.1 | 弹药 tooltip: 订阅 Forge `ItemTooltipEvent`, 对 IAmmo 追加 口径 + baseDamage/armorIgnore/headShot/pierce(读 CaliberManager) | M | T1.5 | 悬停弹药显示口径与全部伤害数据; 无数据显示 none/缺省 | `client/TooltipHandler.java` |
 | `[x]` TT.2 | 枪 tooltip: 对 IGun 追加 口径(可用口径集) | S | T1.5, TT.1 | 悬停枪显示其口径 | `client/TooltipHandler.java` |
 | `[x]` TT.3 | 未配置口径(caliber=none)的弹药(含 TacZ 原版)加一行特殊 tooltip 标记 | S | TT.1 | 无口径弹药悬停显示"未配置口径"类标记 | `client/TooltipHandler.java`, lang |

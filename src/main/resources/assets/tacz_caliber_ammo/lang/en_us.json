@@ -50,7 +50,6 @@
   "tooltip.tacz_caliber_ammo.effect.knockback": "Extra knockback",
   "tooltip.tacz_caliber_ammo.effect.script": "Custom effect (script)",
   "tooltip.tacz_caliber_ammo.no_caliber": "No caliber configured",
-  "gui.tacz_caliber_ammo.unload": "Unload Ammo",
   "item.tacz_caliber_ammo.ammo_pouch": "Ammo Pouch",
   "tooltip.tacz_caliber_ammo.ammo_pouch.capacity": "Capacity: %s / %s",
   "tooltip.tacz_caliber_ammo.ammo_pouch.capacity_label": "Capacity:",

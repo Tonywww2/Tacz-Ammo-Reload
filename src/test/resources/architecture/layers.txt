@@ -1,0 +1,22 @@
+# Lowest first. A platform adapter belongs to the module it serves.
+layer 0 open foundation
+    platform platform platform.config platform.item platform.datagen.GenerationDialect platform.client.PlatformClient
+    core core core.storage
+layer 1 open framework
+    api api..
+    caliber core.caliber
+    compatibility core.compat
+    reload core.reload platform.reload
+    effects core.effect platform.effect
+    tooltip core.client
+    core.catalogue core.Core
+layer 2 closed content
+    ammo content.ammo..
+    pouch content.pouch.. platform.pouch platform.network
+layer 3 open wiring
+    catalog content
+    compat compat.. platform.compat..
+    entry <root> platform.ModEntrypoint
+    events platform.events platform.datagen platform.client
+    hooks platform.mixin..
+data-wiring content.Content

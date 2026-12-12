@@ -3,7 +3,7 @@
 为 **Timeless and Classics Zero (TacZ)** 打造的「口径」弹药系统 —— 让子弹的**弹种**、而不是枪，决定性能。
 A caliber-based ammunition overhaul for **Timeless and Classics Zero (TacZ)** — where the **ammo variant**, not the gun, defines performance.
 
-**Minecraft 1.20.1 · Forge 47+ · 需要 / Requires TacZ**
+**Forge 1.20.1 / NeoForge 1.21.1 · 需要 / Requires TaCZ 1.2.0+**
 
 ---
 
@@ -24,16 +24,16 @@ A caliber-based ammunition overhaul for **Timeless and Classics Zero (TacZ)** �
 - **混装逐发**：一个弹匣混装多种弹药，开火时一发一发取用各自的数值。
 - **信息提示**：悬停弹药看口径与全部数值，悬停枪看它接受的口径，优劣用颜色区分。
 - **制枪台配方**：所有弹种都能在 TacZ 制枪台合成，穿甲越高的弹越贵。
-- **退弹按钮**：在枪械改装界面把（混装）弹匣按弹种退回背包。
+- **退弹**：使用 TacZ 原生操作，混装弹药按弹种返还。
 - **信号弹**：多种颜色的照明信号弹，升空点亮、持续燃烧，落地后仍在原地发光照明。
 
 ### 安装
 
-1. 安装 **Forge 1.20.1**；
+1. 安装 **Forge 1.20.1** 或 **NeoForge 1.21.1**。
 2. 把 **TacZ** 与本模组的 jar 一起放进 `mods` 文件夹；
 3. 启动即可，开箱即用，无需配置。
 
-内置 **37 个口径 / 207 个弹种**，覆盖 TacZ 全部原版枪。所有内容由数据包驱动，**不新增任何物品**（弹药仍是 TacZ 原生弹药物品，靠 NBT 区分弹种）。
+内置 **38 个口径和 244 个弹种**。各弹种通过 TaCZ 的物品 ID 区分，模组另提供弹药包。
 
 ### 想深入了解
 
@@ -60,16 +60,16 @@ Different variants of the same caliber (FMJ / JHP / AP / tracer / buckshot...) e
 - **Mixed mags, per-round**: load different variants into one magazine; each shot uses its own stats.
 - **Tooltips**: hover ammo to see its caliber and full stats, hover a gun to see the calibers it accepts; pros and cons are color-coded.
 - **Gun Smith Table recipes**: every variant is craftable; higher penetration costs more.
-- **Unload button**: eject a (mixed) magazine back into your inventory, split by variant.
+- **Unloading** uses the native TaCZ action and returns each loaded variant separately.
 - **Signal flares**: multi-color illumination flares that ignite in mid-air, keep burning, and stay lit where they land.
 
 ### Install
 
-1. Install **Forge 1.20.1**;
+1. Install **Forge 1.20.1** or **NeoForge 1.21.1**.
 2. Drop **TacZ** and this mod's jar into your `mods` folder;
 3. Launch — it works out of the box, no config needed.
 
-Ships with **37 calibers / 207 ammo variants** covering every vanilla TacZ gun. Everything is datapack-driven and **adds no new items** (ammo stays as TacZ's native ammo item, distinguished by NBT).
+Includes **38 calibers and 244 ammo variants**. Variants use native TaCZ ammo items. The mod also adds an ammo pouch.
 
 ### Dig deeper
 

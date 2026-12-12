@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[1,)"
+loaderVersion = "${loaderRange}"
 license = "${license}"
 
 [[mods]]
@@ -14,19 +14,23 @@ ${description}
 [[mixins]]
 config = "tacz_caliber_ammo.mixins.json"
 
-[[mixins]]
-config = "tacz_caliber_ammo.platform.mixins.json"
-
 [[dependencies.tacz_caliber_ammo]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.1.233,)"
+versionRange = "${loaderDepRange}"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.tacz_caliber_ammo]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.1]"
+versionRange = "${minecraftRange}"
 ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tacz_caliber_ammo]]
+modId = "tacz"
+type = "required"
+versionRange = "${taczRange}"
+ordering = "AFTER"
 side = "BOTH"

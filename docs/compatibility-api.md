@@ -1,18 +1,18 @@
 # Compatibility API
 
 The compatibility layer keeps optional-mod knowledge outside caliber, reload, HUD, and shooting code.
-Core code may depend on `compat.api` and `CompatibilityRuntime`; it must not reference another mod's
+Core code may depend on `api.compat` and `CompatibilityRuntime`; it must not reference another mod's
 classes or mod ID directly.
 
 ## Module layout
 
-- `compat/api`: stable capability contracts and domain values.
-- `compat/runtime`: discovery, deterministic ordering, failure isolation, and fallback dispatch.
-- `compat/builtin/<modid>`: optional integration implementations.
+- `api/compat`: stable capability contracts and domain values.
+- `core/compat`: discovery, deterministic ordering, failure isolation, and fallback dispatch.
+- `compat/<modid>`: optional integration implementations.
 - `BaseTacZCompatibility`: lowest-priority fallback used in every installation.
 
 An optional module must expose a public no-argument implementation of `CompatibilityModule`. Add its
-descriptor to `CompatibilityRuntime.builtInDescriptors()`. The descriptor uses a factory class name so
+descriptor to `Compat.bootstrap()`. The descriptor uses a factory class name so
 the JVM does not resolve optional classes before all required mods are present.
 
 ## Capabilities

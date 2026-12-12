@@ -41,9 +41,9 @@
 - **混装弹匣**：一梭子里可以有多种弹种，开火时按装填顺序**逐发**取用各自的数值（连发、霰弹每一粒都独立）。
 
 内容层完全通过**数据包**驱动（弹药 / 口径 / 配方 JSON），逻辑层通过 **Mixin** 挂接 TacZ，
-本 mod **不新增任何物品**——弹药仍然是 TacZ 原生的弹药物品（靠 NBT 的 `ammoId` 区分弹种）。
+弹种共用 TacZ 原生物品，以 `ammoId` 区分。TCA 另行注册弹药包与对应菜单。
 
-当前内置内容规模：**38 个口径 / 244 个弹种 / 243 个制枪台配方**，覆盖 TacZ 全部 54 把原版枪。
+当前内置内容规模：**38 个口径 / 244 个弹种 / 243 个制枪台配方**。两个节点的测试会对照官方默认包检查弹药 ID 映射。
 
 ---
 
@@ -51,10 +51,10 @@
 
 | Minecraft | 加载器 | Java | TacZ |
 | --- | --- | --- | --- |
-| 1.20.1 | Forge `[47,)` | 17 | 对应 1.20.1 Forge 版 |
-| 1.21.1 | NeoForge `21.1.233` | 21 | `1.1.8-hotfix-r1`（CurseForge file `8167430`） |
+| 1.20.1 | Forge `[47,)` | 17 | 官方 `1.2.0-hotfix2`（`10115732`） |
+| 1.21.1 | NeoForge `21.1.235` | 21 | 官方 `1.2.0-hotfix2`（`10115790`） |
 
-> 工程使用 **Stonecutter + Architectury Loom** 组织。加载器与版本差异集中在
+> 工程用 Stonecutter 管理共享源码，Forge 使用 Architectury Loom，NeoForge 使用 ModStitch + ModDevGradle。加载器与版本差异集中在
 > `com.tacz_caliber_ammo.platform` 包，并使用 Stonecutter 条件注释；默认活动节点仍为 `1.20.1-forge`。
 
 ---
@@ -75,7 +75,7 @@
   后坐力 / 精度等带符号数值会用颜色区分优劣。
 - **制枪台配方**：所有弹种都能在 TacZ 的**制枪台 (Gun Smith Table)** 合成。
   穿甲越高的弹（如 AP 弹）需要越多的铜锭，且会额外消耗铁粒，作为高性能的代价。
-- **退弹**：在枪械改装界面新增「退弹」按钮，可把弹匣里的（混装）弹药按弹种退回背包。
+- **退弹**：使用 TacZ 自带的退弹操作。混装弹药按实际弹种优先归还到匹配的弹药箱，剩余物品按 TacZ 规则返还。更换扩容弹匣只退弹匣，保留膛内弹。
 - **创造模式换弹**：优化为「背包里有对应弹药时优先消耗背包弹药」，没有时才走创造无限装填。
 
 ### 配置
@@ -494,9 +494,18 @@ TimelessGunEvents.ammoHitBlock(event => {
 
 ## 给模组开发者（如何兼容本项目）
 
+此次结构调整保留模组 ID、存档键与资源命名空间。引用 Java 类的联动或脚本需要更新包名并重新编译或加载。
+
+| 原包名（省略 `com.tacz_caliber_ammo.`） | 新包名 |
+|---|---|
+| `caliber` | `core.caliber` |
+| `compat.api` | `api.compat` |
+| `event.BulletCreatedEvent` | `api.event.BulletCreatedEvent` |
+| `reload` | `core.reload` |
+
 ### 只读 API：`CaliberManager`
 
-`com.tacz_caliber_ammo.caliber.CaliberManager` 是查询口径数据的静态门面，全部为线程安全的只读方法：
+`com.tacz_caliber_ammo.core.caliber.CaliberManager` 是查询口径数据的静态门面，全部为线程安全的只读方法：
 
 ```java
 // 一把枪接受的口径集合（走上文四级解析链；无则返回 { tacz_caliber_ammo:none }）
@@ -548,7 +557,9 @@ record Caliber(ResourceLocation id, String name);
 
 | 目标 | 用途 |
 | --- | --- |
-| `AbstractGunItem` | 伤害计算接入口径数据 |
+| `AbstractGunItem` | 弹药包判定和扩容弹匣更换 |
+| `GunAmmoUnloadHelper` | 按官方本次退弹数量拆分混装序列，分弹种回填 |
+| `GunHudOverlay` | 缓存更新时加入弹药包计数 |
 | `AmmoItem` / `AmmoBoxItem`（DataAccessor） | 覆盖「弹药是否匹配该枪」的判定，改为按口径匹配 |
 | `CommonDataManager` | 在数据 reload 末尾抽取弹药/枪字段灌入 `CaliberManager` |
 | `EntityKineticBullet` | 按弹种应用伤害 / 护甲穿透 / 爆头，及霰弹多弹丸伤害 |
@@ -562,24 +573,26 @@ record Caliber(ResourceLocation id, String name);
 
 ## 构建与数据生成
 
+Gradle 9.5 使用 JDK 25 启动，编译工具链分别为 Java 17 和 21。请先阅读 [开发规范](CONVENTIONS.md) 和 [模块结构](ARCHITECTURE.md)。网络协议已更新为 `3`，请同时更新客户端和服务端。
+
 ```powershell
-# 构建两个发布版本
-./gradlew :1.20.1-forge:build
-./gradlew :1.21.1-neoforge:build
+# 构建两个发布版本（含架构与退弹序列测试）
+.\gradlew.bat :1.20.1-forge:build
+.\gradlew.bat :1.21.1-neoforge:build
 
 # 生成内置数据包（口径 / 弹药 index / 配方，源数据为 docs/tarkov_ammo_stats.csv）
-./gradlew :1.20.1-forge:runData
-./gradlew :1.21.1-neoforge:runData
+.\gradlew.bat :1.20.1-forge:runData
+.\gradlew.bat :1.21.1-neoforge:runData
 
 # 本地起服 / 起客户端冒烟测试
-./gradlew :1.20.1-forge:runServer
-./gradlew :1.20.1-forge:runClient
-./gradlew :1.21.1-neoforge:runServer
-./gradlew :1.21.1-neoforge:runClient
+.\gradlew.bat :1.20.1-forge:runServer
+.\gradlew.bat :1.20.1-forge:runClient
+.\gradlew.bat :1.21.1-neoforge:runServer
+.\gradlew.bat :1.21.1-neoforge:runClient
 
 # Forge 1.20.1：额外加载 Arcana 及其运行库，验证可选兼容层
-./gradlew :1.20.1-forge:runServer -PwithArcana=true
-./gradlew :1.20.1-forge:runClient -PwithArcana=true
+.\gradlew.bat :1.20.1-forge:runServer -PwithArcana=true
+.\gradlew.bat :1.20.1-forge:runClient -PwithArcana=true
 ```
 
 `withArcana` 默认关闭，仅对 Forge 1.20.1 的 `runClient` / `runServer` 生效；普通开发运行、构建、
@@ -588,10 +601,10 @@ bootstrap、经 Loom 重映射的内层模组及 Jar-in-Jar 运行库，产物�
 
 内置内容由 `datagen/CaliberAmmoDataProvider` 从 `docs/tarkov_ammo_stats.csv` 全量生成：
 
-- Forge 1.20.1：`src/generated/resources`（`recipes/`、`forge:` 标签、NBT 工作台图标）。
-- NeoForge 1.21.1：`src/generated/1.21.1-neoforge/resources`（`recipe/`、`c:` 标签、Data Components 工作台图标）。
+- Forge 1.20.1：`versions/1.20.1-forge/src/generated/resources`（`recipes/`、`forge:` 标签、NBT 工作台图标）。
+- NeoForge 1.21.1：`versions/1.21.1-neoforge/src/generated/resources`（`recipe/`、`c:` 标签、Data Components 工作台图标）。
 
-两个开发运行目录彼此隔离：Forge 使用 `run/`，NeoForge 使用 `run-neoforge-1.21.1/`；不要直接复用跨版本世界或物品数据。
+Forge 使用 `run/1.20.1-forge/`，NeoForge 使用 `run/1.21.1-neoforge/`。两端分别保存开发世界和配置。
 
 ---
 

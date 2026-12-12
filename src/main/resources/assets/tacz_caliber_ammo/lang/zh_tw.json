@@ -50,7 +50,6 @@
   "tooltip.tacz_caliber_ammo.effect.knockback": "額外擊退",
   "tooltip.tacz_caliber_ammo.effect.script": "自訂效果",
   "tooltip.tacz_caliber_ammo.no_caliber": "未配置口徑",
-  "gui.tacz_caliber_ammo.unload": "卸下彈藥",
   "item.tacz_caliber_ammo.ammo_pouch": "彈藥包",
   "tooltip.tacz_caliber_ammo.ammo_pouch.capacity": "容量：%s / %s",
   "tooltip.tacz_caliber_ammo.ammo_pouch.capacity_label": "容量：",

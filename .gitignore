@@ -20,8 +20,7 @@ crash-reports/
 *.log
 
 # ===== Forge datagen hash cache (generated resources are committed, cache is not) =====
-src/generated/resources/.cache/
-src/generated/1.21.1-neoforge/resources/.cache/
+versions/*/src/generated/resources/.cache/
 
 # ===== IDE: IntelliJ IDEA =====
 .idea/
